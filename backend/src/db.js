@@ -20,8 +20,8 @@ if (process.env.SQLITE_DB_PATH) {
     }
   }
 } else {
-  // Database directory on C Drive
-  const dbDir = 'C:\\stock_manager_db';
+  // Database directory (Cross-platform: Windows C drive or local data directory for Linux/Render)
+  const dbDir = process.platform === 'win32' ? 'C:\\stock_manager_db' : path.resolve(__dirname, '../data');
   if (!fs.existsSync(dbDir)) {
     try {
       fs.mkdirSync(dbDir, { recursive: true });
