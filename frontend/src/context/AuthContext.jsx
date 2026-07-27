@@ -46,10 +46,27 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, [token]);
 
+  // Helper fetch with 5-second timeout to avoid long hangs on unreachable URLs
+  const fetchWithTimeout = async (url, options = {}, timeoutMs = 5000) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timer);
+      return res;
+    } catch (err) {
+      clearTimeout(timer);
+      if (err.name === 'AbortError') {
+        throw new Error('Connection timed out. Backend server unreachable.');
+      }
+      throw err;
+    }
+  };
+
   const login = async (username, password) => {
     setError(null);
     try {
-      const res = await fetch(`${apiBaseUrl}/auth/login`, {
+      const res = await fetchWithTimeout(`${apiBaseUrl}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -64,7 +81,10 @@ export const AuthProvider = ({ children }) => {
       setUser(data.user);
       return true;
     } catch (err) {
-      setError(err.message === 'Failed to fetch' ? 'Failed to fetch (Backend server unreachable)' : err.message);
+      const msg = err.message.includes('Failed to fetch') || err.message.includes('timed out')
+        ? 'Backend server unreachable. Please check your Server URL.'
+        : err.message;
+      setError(msg);
       return false;
     }
   };
@@ -72,7 +92,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (username, password) => {
     setError(null);
     try {
-      const res = await fetch(`${apiBaseUrl}/auth/register`, {
+      const res = await fetchWithTimeout(`${apiBaseUrl}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -87,7 +107,10 @@ export const AuthProvider = ({ children }) => {
       setUser(data.user);
       return true;
     } catch (err) {
-      setError(err.message === 'Failed to fetch' ? 'Failed to fetch (Backend server unreachable)' : err.message);
+      const msg = err.message.includes('Failed to fetch') || err.message.includes('timed out')
+        ? 'Backend server unreachable. Please check your Server URL.'
+        : err.message;
+      setError(msg);
       return false;
     }
   };
@@ -108,7 +131,7 @@ export const AuthProvider = ({ children }) => {
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    const res = await fetch(`${apiBaseUrl}${url}`, {
+    const res = await fetchWithTimeout(`${apiBaseUrl}${url}`, {
       ...options,
       headers
     });

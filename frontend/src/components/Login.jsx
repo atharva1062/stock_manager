@@ -57,7 +57,11 @@ const Login = () => {
   };
 
   const displayedError = localError || apiError;
-  const isFetchError = displayedError && displayedError.toLowerCase().includes('failed to fetch');
+  const isFetchError = displayedError && (
+    displayedError.toLowerCase().includes('failed to fetch') ||
+    displayedError.toLowerCase().includes('unreachable') ||
+    displayedError.toLowerCase().includes('timed out')
+  );
 
   return (
     <div className="login-wrapper">
@@ -70,6 +74,15 @@ const Login = () => {
           <p className="login-subtitle">
             {isRegistering ? 'Create your manager account' : 'Sign in to manage your inventory'}
           </p>
+          <div style={{ marginTop: '0.4rem' }}>
+            <button
+              type="button"
+              onClick={() => setShowConfig(!showConfig)}
+              style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.75rem', cursor: 'pointer', textDecoration: 'underline' }}
+            >
+              ⚙️ Server URL: {API_BASE} (Change)
+            </button>
+          </div>
         </div>
 
         {displayedError && (
@@ -78,51 +91,32 @@ const Login = () => {
               <AlertCircle size={18} />
               <span>{displayedError}</span>
             </div>
-            {isFetchError && !showConfig && (
-              <button
-                type="button"
-                onClick={() => setShowConfig(true)}
-                style={{
-                  alignSelf: 'flex-start',
-                  background: 'var(--primary, #4f46e5)',
-                  color: '#fff',
-                  border: 'none',
-                  padding: '4px 10px',
-                  borderRadius: '4px',
-                  fontSize: '0.75rem',
-                  cursor: 'pointer',
-                  marginTop: '4px'
-                }}
-              >
-                ⚙️ Set Backend Server URL
-              </button>
-            )}
           </div>
         )}
 
         {(showConfig || isFetchError) && (
-          <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
-            <p style={{ fontSize: '0.8rem', color: '#cbd5e1', marginBottom: '0.5rem', fontWeight: '500' }}>
-              Connect to your Render Cloud Backend:
+          <div style={{ background: 'rgba(30, 41, 59, 0.9)', border: '1px solid #334155', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.8rem', color: '#f8fafc', marginBottom: '0.5rem', fontWeight: '600' }}>
+              ⚡ Set Backend Server URL:
             </p>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <input
                 type="url"
                 value={serverUrl}
                 onChange={(e) => setServerUrl(e.target.value)}
-                placeholder="https://your-backend.onrender.com"
-                style={{ flex: 1, padding: '6px 10px', fontSize: '0.8rem', borderRadius: '4px', border: '1px solid #475569', background: '#0f172a', color: '#fff' }}
+                placeholder="https://stock-manager1.onrender.com"
+                style={{ flex: 1, padding: '8px 10px', fontSize: '0.8rem', borderRadius: '4px', border: '1px solid #475569', background: '#0f172a', color: '#fff' }}
               />
               <button
                 type="button"
                 onClick={handleSaveServerUrl}
-                style={{ background: '#22c55e', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: '600' }}
+                style={{ background: '#22c55e', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: '600' }}
               >
-                Save
+                Save & Connect
               </button>
             </div>
-            <p style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '0.4rem' }}>
-              Current URL: <code>{API_BASE}</code>
+            <p style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '0.4rem' }}>
+              Paste your live Render URL (e.g. <code>https://stock-manager1.onrender.com</code>)
             </p>
           </div>
         )}
