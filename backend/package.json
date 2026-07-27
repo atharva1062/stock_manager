@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
+    "build": "echo Backend build ready",
     "dev": "nodemon src/index.js",
     "test": "node src/tests/runTests.js"
   },
