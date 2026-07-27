@@ -7,6 +7,9 @@ frontend/node_modules/
 .env
 .env.*
 
+# Database
+backend/database.sqlite
+
 # Build output
 dist/
 build/
