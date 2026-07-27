@@ -6,10 +6,9 @@ const getInitialApiBase = () => {
   if (custom) return custom.replace(/\/$/, '');
   if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL.replace(/\/$/, '');
   const hostName = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-  const protocol = typeof window !== 'undefined' ? window.location.protocol : 'http:';
-  // If running on HTTPS (like Vercel), default to https endpoint or fallback
-  if (protocol === 'https:' && hostName !== 'localhost') {
-    return `https://${hostName}:5000/api`;
+  // Default to live Render cloud backend for production web deployments (like Vercel)
+  if (hostName !== 'localhost' && hostName !== '127.0.0.1') {
+    return 'https://stock-manager1.onrender.com/api';
   }
   return `http://${hostName}:5000/api`;
 };

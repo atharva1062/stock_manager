@@ -74,15 +74,6 @@ const Login = () => {
           <p className="login-subtitle">
             {isRegistering ? 'Create your manager account' : 'Sign in to manage your inventory'}
           </p>
-          <div style={{ marginTop: '0.4rem' }}>
-            <button
-              type="button"
-              onClick={() => setShowConfig(!showConfig)}
-              style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.75rem', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-              ⚙️ Server URL: {API_BASE} (Change)
-            </button>
-          </div>
         </div>
 
         {displayedError && (
