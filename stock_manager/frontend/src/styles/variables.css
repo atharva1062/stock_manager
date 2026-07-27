@@ -1,0 +1,42 @@
+:root {
+  /* Colors */
+  --bg-primary: #0f172a;      /* Deep Slate Blue (Main Backplate) */
+  --bg-secondary: #1e293b;    /* Card / Sidebar background */
+  --bg-tertiary: #334155;     /* Hover states */
+  --text-primary: #f8fafc;    /* Clean white */
+  --text-secondary: #94a3b8;  /* Muted slate */
+  --text-muted: #64748b;      /* Muted gray */
+
+  --primary: #4f46e5;         /* Rich Indigo */
+  --primary-hover: #4338ca;   /* Darker Indigo */
+  --primary-light: rgba(79, 70, 229, 0.15);
+
+  --success: #10b981;         /* Emerald Green (Sales, profits, in-stock) */
+  --success-light: rgba(16, 185, 129, 0.1);
+  --warning: #f59e0b;         /* Amber (Low stock) */
+  --warning-light: rgba(245, 158, 11, 0.1);
+  --danger: #ef4444;          /* Rose Red (Out of stock, errors) */
+  --danger-light: rgba(239, 68, 68, 0.1);
+  
+  --border-color: #334155;    /* Slate border */
+  --border-light: rgba(255, 255, 255, 0.05);
+
+  /* Layout / Sizing */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 70px;
+  --border-radius: 12px;
+  --border-radius-sm: 6px;
+  
+  /* Shadows & Glassmorphic effects */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(12px);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
