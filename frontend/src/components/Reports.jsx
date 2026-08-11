@@ -112,9 +112,9 @@ const Reports = () => {
       {/* Page Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ margin: 0 }}>Reports & Export / अहवाल व निर्यात</h1>
+          <h1 style={{ margin: 0 }}>Reports & Export</h1>
           <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-            View, print, or export your stock and transaction data. / साठा व व्यवहारांचे अहवाल पाहा, प्रिंट करा किंवा एक्सपोर्ट करा.
+            View, print, or export your stock and transaction data.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -128,7 +128,7 @@ const Reports = () => {
           </button>
           <button className="btn btn-primary" onClick={handlePrint} disabled={loading}>
             <Printer size={15} />
-            <span>Print / प्रिंट करा</span>
+            <span>Print</span>
           </button>
         </div>
       </div>
@@ -136,8 +136,8 @@ const Reports = () => {
       {/* Report Type Tabs */}
       <div style={{ display: 'flex', gap: '0', marginBottom: '1.5rem', background: 'var(--bg-secondary)', borderRadius: '10px', padding: '4px', width: 'fit-content', border: '1px solid var(--border)' }}>
         {[
-          { id: 'inventory', label: 'Inventory Report / साठा अहवाल', icon: Package },
-          { id: 'transactions', label: 'Transactions / व्यवहार', icon: FileText }
+          { id: 'inventory', label: 'Inventory Report', icon: Package },
+          { id: 'transactions', label: 'Transactions', icon: FileText }
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeReport === tab.id;
@@ -167,7 +167,7 @@ const Reports = () => {
           {/* ===== INVENTORY REPORT ===== */}
           {activeReport === 'inventory' && (
             <div>
-              <h1 style={{ fontSize: '1.3rem', marginBottom: '4px' }}>📦 Inventory Stock Report / साठा अहवाल</h1>
+              <h1 style={{ fontSize: '1.3rem', marginBottom: '4px' }}>📦 Inventory Stock Report</h1>
               <div className="subtitle" style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem' }}>
                 As on: {today} &nbsp;|&nbsp; Total items: {totalItems}
               </div>
@@ -175,10 +175,10 @@ const Reports = () => {
               {/* Summary Stats */}
               <div className="stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 {[
-                  { label: 'Total Items / एकूण वस्तू', val: totalItems, icon: Package, color: 'var(--primary)' },
-                  { label: 'Total Stock Value / एकूण साठा मूल्य', val: `₹${totalStockValue.toFixed(0)}`, icon: BarChart2, color: 'var(--success)' },
-                  { label: 'Low Stock / कमी साठा', val: lowStockItems.length, icon: AlertTriangle, color: 'var(--warning)' },
-                  { label: 'Out of Stock / साठा संपला', val: outOfStock.length, icon: TrendingDown, color: 'var(--danger)' },
+                  { label: 'Total Items', val: totalItems, icon: Package, color: 'var(--primary)' },
+                  { label: 'Total Stock Value', val: `₹${totalStockValue.toFixed(0)}`, icon: BarChart2, color: 'var(--success)' },
+                  { label: 'Low Stock Items', val: lowStockItems.length, icon: AlertTriangle, color: 'var(--warning)' },
+                  { label: 'Out of Stock', val: outOfStock.length, icon: TrendingDown, color: 'var(--danger)' },
                 ].map((s, i) => {
                   const Icon = s.icon;
                   return (
@@ -204,12 +204,12 @@ const Reports = () => {
                   <thead>
                     <tr style={{ background: 'var(--bg-secondary)' }}>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>#</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Item Name / वस्तूचे नाव</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Category / वर्ग</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Qty / साठा</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Cost/Unit (₹) / खरेदी दर</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Stock Value (₹) / साठा मूल्य</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Supplier / पुरवठादार</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Item Name</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Category</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Qty</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Cost/Unit (₹)</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Stock Value (₹)</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Supplier</th>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'center', border: '1px solid var(--border)' }}>Status</th>
                     </tr>
                   </thead>
@@ -241,7 +241,7 @@ const Reports = () => {
                   <tfoot>
                     <tr style={{ background: 'var(--bg-secondary)', fontWeight: '700' }}>
                       <td colSpan={5} style={{ padding: '0.7rem 0.75rem', border: '1px solid var(--border)', textAlign: 'right' }}>
-                        Total Stock Value / एकूण साठा मूल्य:
+                        Total Stock Value:
                       </td>
                       <td style={{ padding: '0.7rem 0.75rem', border: '1px solid var(--border)', textAlign: 'right', color: 'var(--success)', fontSize: '1rem' }}>
                         ₹{totalStockValue.toFixed(2)}
@@ -257,7 +257,7 @@ const Reports = () => {
           {/* ===== TRANSACTIONS REPORT ===== */}
           {activeReport === 'transactions' && (
             <div>
-              <h1 style={{ fontSize: '1.3rem', marginBottom: '4px' }}>📋 Transaction Ledger Report / व्यवहार नोंदवही</h1>
+              <h1 style={{ fontSize: '1.3rem', marginBottom: '4px' }}>📋 Transaction Ledger Report</h1>
               <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem' }}>
                 As on: {today} &nbsp;|&nbsp; Total transactions: {transactions.length}
               </div>
@@ -265,9 +265,9 @@ const Reports = () => {
               {/* Summary Stats */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 {[
-                  { label: 'Total Purchases / एकूण खरेदी', val: `₹${totalPurchases.toFixed(0)}`, icon: TrendingUp, color: 'var(--success)' },
-                  { label: 'Total Sales / एकूण विक्री', val: `₹${totalSales.toFixed(0)}`, icon: TrendingDown, color: 'var(--danger)' },
-                  { label: 'Transactions / एकूण व्यवहार', val: transactions.length, icon: FileText, color: 'var(--primary)' },
+                  { label: 'Total Purchases', val: `₹${totalPurchases.toFixed(0)}`, icon: TrendingUp, color: 'var(--success)' },
+                  { label: 'Total Sales', val: `₹${totalSales.toFixed(0)}`, icon: TrendingDown, color: 'var(--danger)' },
+                  { label: 'Total Transactions', val: transactions.length, icon: FileText, color: 'var(--primary)' },
                 ].map((s, i) => {
                   const Icon = s.icon;
                   return (
@@ -292,14 +292,14 @@ const Reports = () => {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--bg-secondary)' }}>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)', whiteSpace: 'nowrap' }}>Date / दिनांक</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Item / वस्तू</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'center', border: '1px solid var(--border)' }}>Type / प्रकार</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)', whiteSpace: 'nowrap' }}>Date & Time (IST)</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Item</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'center', border: '1px solid var(--border)' }}>Type</th>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Qty</th>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Unit Price (₹)</th>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'right', border: '1px solid var(--border)' }}>Total (₹)</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Supplier / पुरवठादार</th>
-                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Invoice Ref / बिल</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Supplier</th>
+                      <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Invoice Ref</th>
                       <th style={{ padding: '0.7rem 0.75rem', textAlign: 'left', border: '1px solid var(--border)' }}>Notes</th>
                     </tr>
                   </thead>

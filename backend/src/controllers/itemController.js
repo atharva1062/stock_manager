@@ -119,7 +119,7 @@ export const updateItem = async (req, res) => {
     // Update item
     await dbRun(
       `UPDATE items 
-       SET name = ?, category = ?, quantity = ?, unit_cost = ?, selling_price = ?, supplier = ?, description = ?, min_stock_level = ?, updated_at = CURRENT_TIMESTAMP
+       SET name = ?, category = ?, quantity = ?, unit_cost = ?, selling_price = ?, supplier = ?, description = ?, min_stock_level = ?, updated_at = NOW()
        WHERE user_id = ? AND id = ?`,
       [name, category, newQty, cost, price, supplier || '', description || '', minStock, req.user.id, id]
     );

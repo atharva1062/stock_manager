@@ -5,11 +5,8 @@ const getInitialApiBase = () => {
   const custom = typeof window !== 'undefined' ? localStorage.getItem('CUSTOM_API_BASE') : null;
   if (custom) return custom.replace(/\/$/, '');
   if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL.replace(/\/$/, '');
+  // Always use same hostname as the page — backend runs on port 5000
   const hostName = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-  // Default to live Render cloud backend for production web deployments (like Vercel)
-  if (hostName !== 'localhost' && hostName !== '127.0.0.1') {
-    return 'https://stock-manager1.onrender.com/api';
-  }
   return `http://${hostName}:5000/api`;
 };
 

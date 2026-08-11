@@ -89,12 +89,12 @@ export const createTransaction = async (req, res) => {
     // If it's a PURCHASE, we also update the item's unit_cost to reflect the new purchase cost
     if (type === 'PURCHASE') {
       await dbRun(
-        'UPDATE items SET quantity = ?, unit_cost = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND id = ?',
+        'UPDATE items SET quantity = ?, unit_cost = ?, updated_at = NOW() WHERE user_id = ? AND id = ?',
         [newQty, price, req.user.id, item_id]
       );
     } else {
       await dbRun(
-        'UPDATE items SET quantity = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND id = ?',
+        'UPDATE items SET quantity = ?, updated_at = NOW() WHERE user_id = ? AND id = ?',
         [newQty, req.user.id, item_id]
       );
     }

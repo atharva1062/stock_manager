@@ -7,13 +7,13 @@ const Sidebar = ({ activeTab, setActiveTab, canGoBack, goBack }) => {
   const { user, logout } = useAuth();
 
   const menuItems = [
-    { id: 'dashboard',    name: 'Dashboard / डॅशबोर्ड',                    icon: LayoutDashboard },
-    { id: 'stocklist',   name: 'Stock List / साठा यादी',                    icon: List },
-    { id: 'inventory',   name: 'Manage Inventory / साठा व्यवस्थापन',        icon: Package },
-    { id: 'transactions',name: 'Transactions / व्यवहार नोंदवही',            icon: ClipboardList },
-    { id: 'categories',  name: 'Categories / साठा वर्ग',                    icon: Tags },
-    { id: 'reports',     name: 'Reports & Export / अहवाल',                  icon: BarChart2 },
-    { id: 'share',       name: 'Share & Access / शेअर करा',                 icon: Share2 },
+    { id: 'dashboard',    name: 'Dashboard',          icon: LayoutDashboard },
+    { id: 'stocklist',   name: 'Stock List',          icon: List },
+    { id: 'inventory',   name: 'Manage Inventory',    icon: Package },
+    { id: 'transactions',name: 'Transactions',        icon: ClipboardList },
+    { id: 'categories',  name: 'Categories',          icon: Tags },
+    { id: 'reports',     name: 'Reports & Export',    icon: BarChart2 },
+    { id: 'share',       name: 'Share & Access',      icon: Share2 },
   ];
 
   return (
@@ -42,7 +42,7 @@ const Sidebar = ({ activeTab, setActiveTab, canGoBack, goBack }) => {
             onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-secondary)'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
           >
             <ArrowLeft size={15} />
-            <span>Back / मागे</span>
+            <span>Back</span>
           </button>
         </div>
       )}
@@ -76,13 +76,13 @@ const Sidebar = ({ activeTab, setActiveTab, canGoBack, goBack }) => {
             </div>
             <div className="user-info">
               <span className="user-name">{user.username}</span>
-              <span className="user-role">Business Manager / व्यवस्थापक</span>
+              <span className="user-role">Business Manager</span>
             </div>
           </div>
         )}
         <button className="btn-logout" onClick={logout}>
           <LogOut size={16} />
-          <span>Sign Out / बाहेर पडा</span>
+          <span>Sign Out</span>
         </button>
       </div>
     </aside>

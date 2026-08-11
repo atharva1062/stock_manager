@@ -53,7 +53,7 @@ app.get('/api/tunnel-url', (req, res) => {
   }
 });
 
-// Serve compiled frontend static files if they exist (production ready)
+// Serve compiled frontend static files (production)
 const frontendDistPath = path.resolve(__dirname, '../../frontend/dist');
 app.use(express.static(frontendDistPath));
 
@@ -89,6 +89,6 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`  Network: http://${localIP}:${PORT}`);
   console.log(` SKIP_AUTH: ${process.env.SKIP_AUTH || 'false'}`);
   console.log(`==================================================`);
-  console.log(`\n📱 Open on mobile / फोनवर उघडा: http://${localIP}:${PORT}`);
-  console.log(`   (Make sure phone is on same Wi-Fi)\n`);
+  console.log(`  Open on mobile/network: http://${localIP}:${PORT}`);
+  console.log(`   (Make sure device is on same Wi-Fi)\n`);
 });
