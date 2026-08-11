@@ -73,12 +73,12 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <div>
-          <h1 style={{ marginBottom: '0.25rem' }}>Dashboard Overview / डॅशबोर्ड विहंगावलोकन</h1>
-          <p>Real-time analytics and stock statuses / रिअल-टाइम विश्लेषण आणि साठा स्थिती</p>
+          <h1 style={{ marginBottom: '0.25rem' }}>Dashboard Overview</h1>
+          <p>Real-time analytics and stock statuses</p>
         </div>
         <button className="btn btn-secondary" onClick={fetchData} title="Refresh Dashboard">
           <RefreshCw size={16} />
-          <span>Refresh / रिफ्रेश</span>
+          <span>Refresh</span>
         </button>
       </div>
 
@@ -89,7 +89,7 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
             <Archive size={24} />
           </div>
           <div className="kpi-info">
-            <span className="kpi-label">Unique Products / एकूण वस्तू</span>
+            <span className="kpi-label">Unique Products</span>
             <span className="kpi-value">{totalItemsCount}</span>
           </div>
         </div>
@@ -99,7 +99,7 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
             <DollarSign size={24} />
           </div>
           <div className="kpi-info">
-            <span className="kpi-label">Total Inventory Cost / एकूण खरेदी मूल्य</span>
+            <span className="kpi-label">Total Inventory Cost</span>
             <span className="kpi-value">₹{totalCostValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
         </div>
@@ -109,7 +109,7 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
             <TrendingUp size={24} />
           </div>
           <div className="kpi-info">
-            <span className="kpi-label">Potential Revenue / संभाव्य विक्री</span>
+            <span className="kpi-label">Potential Revenue</span>
             <span className="kpi-value">₹{totalRetailValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
         </div>
@@ -119,7 +119,7 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
             <AlertTriangle size={24} />
           </div>
           <div className="kpi-info">
-            <span className="kpi-label">Low Stock Alerts / कमी साठा चेतावणी</span>
+            <span className="kpi-label">Low Stock Alerts</span>
             <span className="kpi-value" style={{ color: lowStockCount > 0 ? 'var(--warning)' : 'inherit' }}>{lowStockCount}</span>
           </div>
         </div>
@@ -130,20 +130,20 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
         <div className="card chart-container">
           <div className="chart-header">
             <div>
-              <h2 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Stock Value by Category / वर्गानुसार साठ्याचे मूल्य</h2>
-              <p style={{ fontSize: '0.8rem' }}>Total cost value (₹) grouped by product category / वर्गानुसार एकूण साठा मूल्य (₹)</p>
+              <h2 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Stock Value by Category</h2>
+              <p style={{ fontSize: '0.8rem' }}>Total cost value (₹) grouped by product category</p>
             </div>
             <div className="chart-legend">
               <div className="legend-item">
                 <span className="legend-color" style={{ backgroundColor: 'var(--primary)' }}></span>
-                <span>Stock Value / साठा मूल्य</span>
+                <span>Stock Value</span>
               </div>
             </div>
           </div>
 
           <div className="chart-body">
             {chartData.length === 0 ? (
-              <div className="empty-alert">No stock data available to display charts. / चार्ट दाखवण्यासाठी साठा डेटा उपलब्ध नाही.</div>
+              <div className="empty-alert">No stock data available to display charts.</div>
             ) : (
               <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                 <svg className="chart-svg" viewBox="0 0 500 240" preserveAspectRatio="none">
@@ -218,7 +218,7 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
                 >
                   <strong style={{ color: '#fff' }}>{activeTooltip?.name}</strong>
                   <span style={{ color: 'var(--success)' }}>
-                    Total Value / एकूण मूल्य: ₹{activeTooltip?.value.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    Total Value: ₹{activeTooltip?.value.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>
@@ -230,15 +230,15 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
         <div className="card low-stock-panel">
           <h2 style={{ fontSize: '1.1rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <AlertTriangle size={18} style={{ color: 'var(--danger)' }} />
-            <span>Low Stock Alerts / कमी साठा चेतावणी</span>
+            <span>Low Stock Alerts</span>
           </h2>
-          <p style={{ fontSize: '0.8rem' }}>Items running close to or below minimum limits / किमान मर्यादेपेक्षा कमी साठा असलेल्या वस्तू</p>
+          <p style={{ fontSize: '0.8rem' }}>Items running close to or below minimum stock limits</p>
 
           <div className="low-stock-list">
             {lowStockItems.length === 0 ? (
               <div className="empty-alert" style={{ padding: '2rem 1rem' }}>
                 <Archive size={28} style={{ color: 'var(--success)' }} />
-                <span style={{ fontSize: '0.875rem' }}>All stock levels healthy. / सर्व साठा पातळी योग्य आहे.</span>
+                <span style={{ fontSize: '0.875rem' }}>All stock levels are healthy.</span>
               </div>
             ) : (
               lowStockItems.map(item => (
@@ -246,12 +246,12 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
                   <div className="low-stock-info">
                     <span className="low-stock-name">{item.name}</span>
                     <span className="low-stock-qty">
-                      Qty / साठा: {item.quantity} / Min / किमान: {item.min_stock_level}
+                      Qty: {item.quantity} / Min: {item.min_stock_level}
                     </span>
                   </div>
                   <div className="low-stock-action">
                     <button onClick={() => triggerQuickPurchase(item)}>
-                      Restock / खरेदी
+                      Restock
                     </button>
                   </div>
                 </div>
@@ -265,29 +265,29 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
       <div className="card recent-transactions-section">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
           <div>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Recent Activity Log / अलीकडील व्यवहार नोंद</h2>
-            <p style={{ fontSize: '0.8rem' }}>Latest stock additions and deductions / अलीकडील साठा खरेदी-विक्री नोंदी</p>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Recent Activity Log</h2>
+            <p style={{ fontSize: '0.8rem' }}>Latest stock additions and deductions</p>
           </div>
           <button className="btn btn-secondary" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }} onClick={() => setActiveTab('transactions')}>
-            View Full Ledger / पूर्ण नोंदवही पहा
+            View Full Ledger
           </button>
         </div>
 
         <div className="table-container">
           {recentTransactions.length === 0 ? (
             <div className="empty-alert" style={{ padding: '3rem 1rem' }}>
-              No transactions recorded yet. Record a sale or purchase to see history. / अद्याप कोणत्याही व्यवहाराची नोंद नाही.
+              No transactions recorded yet. Record a sale or purchase to see history.
             </div>
           ) : (
             <table>
               <thead>
                 <tr>
-                  <th>Product / वस्तू</th>
-                  <th>Activity / प्रकार</th>
-                  <th>Quantity / संख्या</th>
-                  <th>Rate / दर</th>
-                  <th>Total Amount / एकूण रक्कम</th>
-                  <th>Date / दिनांक</th>
+                  <th>Product</th>
+                  <th>Activity</th>
+                  <th>Quantity</th>
+                  <th>Rate</th>
+                  <th>Total Amount</th>
+                  <th>Date & Time (IST)</th>
                 </tr>
               </thead>
               <tbody>
@@ -311,10 +311,10 @@ const Dashboard = ({ setActiveTab, triggerQuickPurchase }) => {
                       <td>
                         <span className={`badge ${typeBadge}`} style={{ display: 'inline-flex', alignItems: 'center' }}>
                           {txIcon}
-                          {tx.type === 'PURCHASE' ? 'खरेदी (IN)' : tx.type === 'SALE' ? 'विक्री (OUT)' : 'समायोजन'}
+                        {tx.type === 'PURCHASE' ? 'Purchase IN' : tx.type === 'SALE' ? 'Sale OUT' : 'Adjustment'}
                         </span>
                       </td>
-                      <td>{tx.quantity} नग</td>
+                      <td>{tx.quantity} units</td>
                       <td>₹{tx.unit_price.toFixed(2)}</td>
                       <td style={{ fontWeight: '600', color: isSale ? 'var(--success)' : 'inherit' }}>
                         ₹{tx.total_price.toFixed(2)}

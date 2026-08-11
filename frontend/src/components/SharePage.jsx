@@ -160,8 +160,8 @@ const SharePage = () => {
           </svg>
         </div>
         <div>
-          <h1 className="share-title">Share &amp; Access / शेअर करा</h1>
-          <p className="share-subtitle">Open StockManager Pro from any device, anywhere / कोणत्याही डिव्हाइसवरून उघडा</p>
+          <h1 className="share-title">Share &amp; Access</h1>
+          <p className="share-subtitle">Open StockManager Pro from any device, anywhere</p>
         </div>
         <button
           id="refresh-tunnel-btn"
@@ -181,8 +181,8 @@ const SharePage = () => {
         <span className="status-dot" />
         <span>
           {offlineStatus === 'online'
-            ? 'Connected — Syncing with server / कनेक्टेड - सर्व्हरशी सिंक होत आहे'
-            : 'Offline — Showing cached data / ऑफलाइन - कॅश केलेला डेटा दाखवत आहे'}
+            ? 'Connected — Syncing with server'
+            : 'Offline — Showing cached data'}
         </span>
       </div>
 
@@ -193,7 +193,7 @@ const SharePage = () => {
             <>
               <span className="tunnel-dot" />
               <span>
-                <strong>Public tunnel active / इंटरनेट लिंक सुरू आहे</strong> — Accessible worldwide
+                <strong>Public tunnel active</strong> — Accessible worldwide
               </span>
             </>
           ) : (
@@ -202,7 +202,7 @@ const SharePage = () => {
                 <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
               </svg>
               <span>
-                <strong>Local network only / फक्त स्थानिक वाय-फाय वर</strong> — Run{' '}
+                <strong>Local network only</strong> — Run{' '}
                 <code className="inline-code">npm run public</code> to enable internet sharing
               </span>
             </>
@@ -221,14 +221,14 @@ const SharePage = () => {
                 className={`qr-tab ${activeQr === 'public' ? 'active' : ''}`}
                 onClick={() => setActiveQr('public')}
               >
-                🌐 Public / इंटरनेट
+                🌐 Public
               </button>
               <button
                 id="qr-tab-local"
                 className={`qr-tab ${activeQr === 'local' ? 'active' : ''}`}
                 onClick={() => setActiveQr('local')}
               >
-                📡 Local / वाय-फाय
+                📡 Local Wi-Fi
               </button>
             </div>
           )}
@@ -304,7 +304,7 @@ const SharePage = () => {
                 <polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <div>
-                <p className="install-title">Install as App / ॲप म्हणून स्थापित करा</p>
+                <p className="install-title">Install as App</p>
                 <p className="install-desc">Works offline — install to home screen</p>
               </div>
             </div>
@@ -327,7 +327,7 @@ const SharePage = () => {
           <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
         <div>
-          <p className="offline-title">Offline Mode / ऑफलाइन मोड</p>
+          <p className="offline-title">Offline Mode</p>
           <p className="offline-desc">
             After the first visit, the app is cached automatically. The interface will load even without internet. Updates will sync when connection is restored.
           </p>
