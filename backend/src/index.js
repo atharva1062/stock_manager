@@ -11,6 +11,7 @@ import authRoutes from './routes/auth.js';
 import itemRoutes from './routes/items.js';
 import transactionRoutes from './routes/transactions.js';
 import categoryRoutes from './routes/categories.js';
+import { initDb } from './db.js';
 
 // Load environment variables
 dotenv.config();
@@ -80,15 +81,20 @@ function getLocalNetworkIP() {
   return 'localhost';
 }
 
-// Start server on ALL interfaces (0.0.0.0) so LAN devices can reach it
-app.listen(PORT, '0.0.0.0', () => {
-  const localIP = getLocalNetworkIP();
-  console.log(`==================================================`);
-  console.log(` Stock Manager Backend`);
-  console.log(`  Local:   http://localhost:${PORT}`);
-  console.log(`  Network: http://${localIP}:${PORT}`);
-  console.log(` SKIP_AUTH: ${process.env.SKIP_AUTH || 'false'}`);
-  console.log(`==================================================`);
-  console.log(`  Open on mobile/network: http://${localIP}:${PORT}`);
-  console.log(`   (Make sure device is on same Wi-Fi)\n`);
-});
+// Initialize database then start server
+initDb()
+  .then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      const localIP = getLocalNetworkIP();
+      console.log(`==================================================`);
+      console.log(` Stock Manager Backend`);
+      console.log(`  Local:   http://localhost:${PORT}`);
+      console.log(`  Network: http://${localIP}:${PORT}`);
+      console.log(`==================================================`);
+      console.log(`  Open on mobile/network: http://${localIP}:${PORT}\n`);
+    });
+  })
+  .catch((err) => {
+    console.error('Failed to initialize database:', err);
+    process.exit(1);
+  });
